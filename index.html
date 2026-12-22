@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Irish word cards</title>
-<meta name="claude:search" content="A flashcard app for learning 100 common Irish (Gaeilge) words. Tap a full-screen card to turn it from English to Irish, with pronunciation, an example sentence and a link to recordings. Known words fade from green to amber to red as time passes since the last check. Styled like Irish road signs. Also: vocabulary trainer, spaced repetition, cue cards.">
+<meta name="claude:search" content="A flashcard app for learning 100 everyday Irish (Gaeilge) nouns. Tap a full-screen card to turn it from English to Irish, with pronunciation, an example sentence and a link to recordings. Known words fade from green to amber to red as time passes since the last check. Styled like Irish road signs. Also: vocabulary trainer, spaced repetition, cue cards.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Irish cards">
 <meta name="theme-color" content="#0f4c81">
@@ -70,7 +70,7 @@ const GREEN=3,AMBER=7; // days since last marked known: up to 3 green, up to 7 a
 const inClaude=!!window.claude?.use;
 let st={},tab='tl',mode='mix',queue=[],at=0,hist=[],again=new Set(),tally={},col=null,saveMsg='';
 const ok=v=>v&&typeof v.k==='boolean'&&Number.isFinite(v.t)&&Number.isFinite(v.u);
-try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const i in s)if(by[i]&&ok(s[i]))st[i]=s[i]}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const i in s)if(ok(s[i]))st[i]=s[i]}catch{}
 if(W.some(w=>st[w.id]?.k))tab='tk';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const known=w=>!!st[w.id]?.k,mid=t=>new Date(t).setHours(0,0,0,0);
@@ -140,7 +140,7 @@ $('list').onclick=e=>{const b=e.target.closest('[data-id]');if(b)start('one',[by
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)home()});
 window.claude?.hot?.ready?.(d=>{if(d?.tab){tab=d.tab;$('q').value=d.q||'';home()}});
 addEventListener('claude:export',e=>e.detail.setRows('#list',W.map(w=>({Irish:w.ir,English:w.en,Say:w.say,Example:w.ex,Meaning:w.exEn,Status:known(w)?'Known, checked '+ago(days(w)):'To learn'}))));
-function merge(src){let n=0;for(const i in src)if(by[i]&&ok(src[i])&&src[i].u>(st[i]?.u||0)){const{k,t,u}=src[i];st[i]={k,t,u};n++}if(n){local();if($('deck').hidden)home()}return n}
+function merge(src){let n=0;for(const i in src)if(ok(src[i])&&src[i].u>(st[i]?.u||0)){const{k,t,u}=src[i];st[i]={k,t,u};n++}if(n){local();if($('deck').hidden)home()}return n}
 home();
 if(inClaude){note('Loading saved progress…');(async()=>{
  const off='Progress is saved on this device only.';const timer=setTimeout(()=>note(off),10000);
